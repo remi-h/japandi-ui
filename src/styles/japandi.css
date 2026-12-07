@@ -1,0 +1,623 @@
+/*
+ * Japandi UI — design tokens and architectural surfaces.
+ *
+ * Import after Tailwind v4:
+ *   @import "tailwindcss";
+ *   @import "@remih/japandi-ui/styles.css";
+ *
+ * Every value here is borrowed from a material or element of a traditional
+ * Japanese room: paper (washi), wood (hinoki, sugi), rush (igusa), indigo
+ * (ai), red-oxide (bengara), seal ink (shu) and ink (sumi).
+ */
+
+@source "../../dist";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------ */
+/* Day — paper lit by the sun through shoji                            */
+/* ------------------------------------------------------------------ */
+:root {
+	--jp-background: #f4efe4; /* washi */
+	--jp-foreground: #26231f; /* sumi */
+	--jp-surface: #fbf8f1; /* kinari */
+	--jp-muted: #ebe4d6;
+	--jp-muted-foreground: #645d53; /* usuzumi */
+	--jp-line: #ddd3c1; /* hairline seams */
+	--jp-frame: #8b6b4a; /* sugi — outer frames */
+	--jp-kumiko: #cdb48e; /* hinoki — lattice bars */
+	--jp-paper: #fffdf7; /* shoji paper */
+	--jp-glow: rgb(255 236 196 / 0.55);
+	--jp-wall: #ded3bd; /* tsuchikabe — clay wall */
+	--jp-tatami: #d6c999; /* sun-faded igusa */
+	--jp-tatami-shade: #c7bb88;
+	--jp-tatami-weave: rgb(95 82 40 / 0.14);
+	--jp-heri: #283246; /* kon — tatami border cloth */
+	--jp-primary: #26231f;
+	--jp-primary-foreground: #fbf8f1;
+	--jp-accent: #2e4e6e; /* ai */
+	--jp-accent-foreground: #fbf8f1;
+	--jp-destructive: #9b3f24; /* bengara */
+	--jp-destructive-foreground: #fbf8f1;
+	--jp-seal: #c2452d; /* shu */
+	--jp-noren: #2e4e6e; /* ai-dyed cloth */
+	--jp-noren-foreground: #f4efe4;
+	--jp-lacquer: #2a1f17;
+	--jp-ring: #2e4e6e;
+	--jp-radius: 2px;
+	color-scheme: light;
+}
+
+/* ------------------------------------------------------------------ */
+/* Night — andon lamp light, paper glowing from within                 */
+/* ------------------------------------------------------------------ */
+.dark {
+	--jp-background: #191714;
+	--jp-foreground: #ece5d6;
+	--jp-surface: #221f1b;
+	--jp-muted: #2b2722;
+	--jp-muted-foreground: #a89f90;
+	--jp-line: #3a352e;
+	--jp-frame: #6e5a44;
+	--jp-kumiko: #4c3f31;
+	--jp-paper: #2a251f;
+	--jp-glow: rgb(255 184 100 / 0.16);
+	--jp-wall: #24201b;
+	--jp-tatami: #59553a;
+	--jp-tatami-shade: #4d4932;
+	--jp-tatami-weave: rgb(0 0 0 / 0.22);
+	--jp-heri: #0e1219;
+	--jp-primary: #ece5d6;
+	--jp-primary-foreground: #191714;
+	--jp-accent: #93acd0;
+	--jp-accent-foreground: #191714;
+	--jp-destructive: #d9775a;
+	--jp-destructive-foreground: #191714;
+	--jp-seal: #e0644a;
+	--jp-noren: #2f4560;
+	--jp-noren-foreground: #e8dfcd;
+	--jp-lacquer: #0c0a08;
+	--jp-ring: #93acd0;
+	color-scheme: dark;
+}
+
+@theme inline {
+	--color-background: var(--jp-background);
+	--color-foreground: var(--jp-foreground);
+	--color-surface: var(--jp-surface);
+	--color-muted: var(--jp-muted);
+	--color-muted-foreground: var(--jp-muted-foreground);
+	--color-line: var(--jp-line);
+	--color-frame: var(--jp-frame);
+	--color-kumiko: var(--jp-kumiko);
+	--color-paper: var(--jp-paper);
+	--color-wall: var(--jp-wall);
+	--color-tatami: var(--jp-tatami);
+	--color-heri: var(--jp-heri);
+	--color-primary: var(--jp-primary);
+	--color-primary-foreground: var(--jp-primary-foreground);
+	--color-accent: var(--jp-accent);
+	--color-accent-foreground: var(--jp-accent-foreground);
+	--color-destructive: var(--jp-destructive);
+	--color-destructive-foreground: var(--jp-destructive-foreground);
+	--color-seal: var(--jp-seal);
+	--color-ring: var(--jp-ring);
+	--color-border: var(--jp-line);
+
+	--radius-sm: var(--jp-radius);
+	--radius-md: var(--jp-radius);
+	--radius-lg: calc(var(--jp-radius) * 2);
+}
+
+@theme {
+	/* Fixed traditional colours, independent of day / night */
+	--color-sumi: #26231f;
+	--color-usuzumi: #645d53;
+	--color-kinari: #fbf8f1;
+	--color-washi: #f4efe4;
+	--color-hinoki: #cdb48e;
+	--color-sugi: #8b6b4a;
+	--color-igusa: #b3b27c;
+	--color-kon: #283246;
+	--color-ai: #2e4e6e;
+	--color-bengara: #9b3f24;
+	--color-shu: #c2452d;
+	--color-tsuchikabe: #ded3bd;
+
+	--font-serif:
+		"Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP",
+		Georgia, serif;
+	--font-sans:
+		"Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "Noto Sans JP",
+		system-ui, -apple-system, "Segoe UI", sans-serif;
+
+	--ease-door: cubic-bezier(0.22, 0.8, 0.24, 1);
+
+	--animate-door-open: jp-door-open 420ms var(--ease-door);
+	--animate-door-close: jp-door-close 260ms ease-in;
+	--animate-fade-in: jp-fade-in 300ms ease-out;
+	--animate-fade-out: jp-fade-out 200ms ease-in;
+	--animate-slide-panel: jp-slide-panel 380ms var(--ease-door);
+}
+
+/* Proportion utilities — a tatami is twice as long as it is wide. */
+@utility aspect-tatami {
+	aspect-ratio: 2 / 1;
+}
+@utility aspect-tatami-tall {
+	aspect-ratio: 1 / 2;
+}
+@utility aspect-hanjo {
+	aspect-ratio: 1 / 1;
+}
+@utility tategaki {
+	writing-mode: vertical-rl;
+	text-orientation: mixed;
+}
+
+@keyframes jp-door-open {
+	from {
+		opacity: 0;
+		transform: translate(calc(-50% + 3rem), -50%);
+	}
+	to {
+		opacity: 1;
+		transform: translate(-50%, -50%);
+	}
+}
+@keyframes jp-door-close {
+	from {
+		opacity: 1;
+		transform: translate(-50%, -50%);
+	}
+	to {
+		opacity: 0;
+		transform: translate(calc(-50% + 3rem), -50%);
+	}
+}
+@keyframes jp-fade-in {
+	from {
+		opacity: 0;
+	}
+}
+@keyframes jp-fade-out {
+	to {
+		opacity: 0;
+	}
+}
+@keyframes jp-slide-panel {
+	from {
+		opacity: 0;
+		transform: translateX(1.25rem);
+	}
+}
+@keyframes jp-enso-turn {
+	0% {
+		transform: rotate(0turn);
+		opacity: 0.25;
+	}
+	50% {
+		opacity: 1;
+	}
+	100% {
+		transform: rotate(1turn);
+		opacity: 0.25;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	[data-slot="enso"] g {
+		animation: none !important;
+	}
+}
+
+@layer base {
+	* {
+		border-color: var(--jp-line);
+	}
+	html {
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+	}
+	body {
+		background: var(--jp-background);
+		color: var(--jp-foreground);
+		font-family: var(--font-sans);
+	}
+	::selection {
+		background: var(--jp-accent);
+		color: var(--jp-accent-foreground);
+	}
+}
+
+/* Component surfaces live in the components layer so utilities can override them. */
+@layer components {
+	/* ------------------------------------------------------------------ */
+	/* Materials                                                           */
+	/* ------------------------------------------------------------------ */
+
+	/* Washi fibres: a stretched fractal noise, kept barely visible. */
+	.jp-washi {
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .35' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+	}
+
+	/* ------------------------------------------------------------------ */
+	/* Shoji — paper stretched over a kumiko lattice                       */
+	/* ------------------------------------------------------------------ */
+	.jp-shoji {
+		--jp-bar: 3px;
+		--jp-cell-x: 4.5rem;
+		--jp-cell-y: 6rem;
+		position: relative;
+		isolation: isolate;
+		background-color: var(--jp-paper);
+		border: 0.375rem solid var(--jp-frame);
+		border-radius: var(--jp-radius);
+		box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06);
+	}
+	.jp-shoji[data-frame="thin"] {
+		border-width: 2px;
+	}
+	.jp-shoji[data-frame="none"] {
+		border-width: 0;
+	}
+	.jp-shoji::before,
+	.jp-shoji::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		pointer-events: none;
+	}
+	/* the paper itself */
+	.jp-shoji::before {
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .35' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+	}
+	.jp-shoji[data-lit="true"]::before {
+		background-image:
+			radial-gradient(
+				ellipse 70% 60% at 50% 55%,
+				var(--jp-glow),
+				transparent 75%
+			),
+			url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .35' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .28 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+	}
+	/* the lattice */
+	.jp-shoji::after {
+		background-image:
+			linear-gradient(
+				to right,
+				var(--jp-kumiko) var(--jp-bar),
+				transparent var(--jp-bar)
+			),
+			linear-gradient(
+				to bottom,
+				var(--jp-kumiko) var(--jp-bar),
+				transparent var(--jp-bar)
+			);
+		background-size:
+			var(--jp-cell-x) 100%,
+			100% var(--jp-cell-y);
+		/* centred, so the lattice is symmetric within its frame */
+		background-position:
+			calc(50% - var(--jp-bar) / 2) 0,
+			0 calc(50% - var(--jp-bar) / 2);
+		opacity: var(--jp-lattice-opacity, 0.7);
+	}
+	.jp-shoji[data-pattern="none"]::after {
+		display: none;
+	}
+	/* 荒組 aragumi — the everyday coarse grid */
+	.jp-shoji[data-pattern="aragumi"] {
+		--jp-cell-x: 4.5rem;
+		--jp-cell-y: 6rem;
+	}
+	/* 桝組 masugumi — square cells */
+	.jp-shoji[data-pattern="masu"] {
+		--jp-cell-x: 3.5rem;
+		--jp-cell-y: 3.5rem;
+	}
+	/* 横繁 yokoshige — dense horizontal bars */
+	.jp-shoji[data-pattern="yokoshige"] {
+		--jp-cell-x: 6rem;
+		--jp-cell-y: 1.5rem;
+		--jp-bar: 2px;
+	}
+	/* 縦繁 tateshige — dense vertical bars */
+	.jp-shoji[data-pattern="tateshige"] {
+		--jp-cell-x: 1.25rem;
+		--jp-cell-y: 7rem;
+		--jp-bar: 2px;
+	}
+	/* 吹寄せ fukiyose — vertical bars gathered in pairs */
+	.jp-shoji[data-pattern="fukiyose"]::after {
+		background-image:
+			linear-gradient(
+				to right,
+				var(--jp-kumiko) 0 3px,
+				transparent 3px 0.6rem,
+				var(--jp-kumiko) 0.6rem calc(0.6rem + 3px),
+				transparent calc(0.6rem + 3px)
+			),
+			linear-gradient(
+				to bottom,
+				var(--jp-kumiko) var(--jp-bar),
+				transparent var(--jp-bar)
+			);
+		background-size:
+			6rem 100%,
+			100% 5.5rem;
+		background-position:
+			calc(50% - 0.3rem - 1.5px) 0,
+			0 calc(50% - var(--jp-bar) / 2);
+	}
+
+	/* ------------------------------------------------------------------ */
+	/* Tatami — rooms measured in mats                                     */
+	/* ------------------------------------------------------------------ */
+	.jp-tatami {
+		container-type: inline-size;
+		background: var(--jp-heri);
+		padding: 3px;
+		border-radius: var(--jp-radius);
+	}
+	.jp-tatami-room {
+		display: grid;
+		grid-template-columns: repeat(var(--jp-cols), minmax(0, 1fr));
+		grid-template-rows: repeat(var(--jp-rows), minmax(0, 1fr));
+		aspect-ratio: var(--jp-cols) / var(--jp-rows);
+		gap: 2px;
+	}
+	.jp-tatami[data-fit="content"] .jp-tatami-room {
+		aspect-ratio: auto;
+		grid-template-rows: repeat(var(--jp-rows), minmax(7rem, auto));
+	}
+	.jp-mat {
+		--jp-weave: to right;
+		--jp-heri-w: clamp(2px, 0.9cqi, 5px);
+		position: relative;
+		grid-column: var(--jp-col);
+		grid-row: var(--jp-row);
+		min-width: 0;
+		overflow: hidden;
+		background-color: var(--jp-tatami);
+		/* Rush straws run across the short side of each mat. */
+		background-image: repeating-linear-gradient(
+			var(--jp-weave),
+			transparent 0 3px,
+			var(--jp-tatami-weave) 3px 4px
+		);
+		color: var(--jp-foreground);
+	}
+	.jp-mat[data-orientation="vertical"] {
+		--jp-weave: to bottom;
+		/* Mats laid in different directions catch the light differently. */
+		background-color: var(--jp-tatami-shade);
+	}
+	/* Heri — the cloth border on each long edge. */
+	.jp-mat[data-orientation="horizontal"] {
+		box-shadow:
+			inset 0 var(--jp-heri-w) 0 var(--jp-heri),
+			inset 0 calc(var(--jp-heri-w) * -1) 0 var(--jp-heri);
+	}
+	.jp-mat[data-orientation="vertical"] {
+		box-shadow:
+			inset var(--jp-heri-w) 0 0 var(--jp-heri),
+			inset calc(var(--jp-heri-w) * -1) 0 0 var(--jp-heri);
+	}
+	.jp-mat[data-orientation="square"] {
+		--jp-weave: to right;
+		box-shadow: inset 0 var(--jp-heri-w) 0 var(--jp-heri);
+	}
+	.jp-mat-content {
+		position: relative;
+		height: 100%;
+		padding: 1rem 1.25rem;
+		overflow: auto;
+	}
+	@container (max-width: 34rem) {
+		.jp-tatami:not([data-collapse="false"]) .jp-tatami-room {
+			grid-template-columns: 1fr;
+			grid-template-rows: none;
+			aspect-ratio: auto;
+		}
+		.jp-tatami:not([data-collapse="false"]) .jp-mat {
+			--jp-heri-w: 5px;
+			grid-column: auto;
+			grid-row: auto;
+			min-height: 8rem;
+			--jp-weave: to right;
+			background-color: var(--jp-tatami);
+			box-shadow:
+				inset 0 var(--jp-heri-w) 0 var(--jp-heri),
+				inset 0 calc(var(--jp-heri-w) * -1) 0 var(--jp-heri);
+		}
+	}
+
+	/* ------------------------------------------------------------------ */
+	/* Noren — split curtains hanging in a doorway                         */
+	/* ------------------------------------------------------------------ */
+	.jp-noren {
+		position: relative;
+		display: flex;
+		align-items: flex-start;
+		gap: 3px;
+		padding-top: 5px;
+	}
+	.jp-noren::before {
+		/* the rod */
+		content: "";
+		position: absolute;
+		top: 0;
+		left: -0.5rem;
+		right: -0.5rem;
+		height: 5px;
+		border-radius: 3px;
+		background: linear-gradient(to bottom, var(--jp-kumiko), var(--jp-frame));
+	}
+	.jp-noren-flap {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: flex-end;
+		gap: 0.125rem;
+		min-width: 5.5rem;
+		height: 3.25rem;
+		padding: 0.5rem 0.875rem 0.625rem;
+		background: var(--jp-noren);
+		color: var(--jp-noren-foreground);
+		font-size: 0.8125rem;
+		letter-spacing: 0.08em;
+		text-decoration: none;
+		transform-origin: top center;
+		transition:
+			transform 300ms var(--ease-door),
+			height 300ms var(--ease-door),
+			background-color 200ms;
+		outline: none;
+	}
+	.jp-noren-flap:hover {
+		transform: rotate(-1.5deg) translateX(-2px);
+	}
+	.jp-noren-flap:nth-child(even):hover {
+		transform: rotate(1.5deg) translateX(2px);
+	}
+	.jp-noren-flap[aria-current="page"],
+	.jp-noren-flap[data-active="true"] {
+		height: 4rem;
+	}
+	.jp-noren-flap:focus-visible {
+		box-shadow:
+			0 0 0 2px var(--jp-background),
+			0 0 0 4px var(--jp-ring);
+	}
+	.jp-noren-glyph {
+		font-family: var(--font-serif);
+		font-size: 1.125rem;
+		line-height: 1;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.jp-noren-flap,
+		.jp-noren-flap:hover {
+			transition: none;
+			transform: none;
+		}
+	}
+
+	/* ------------------------------------------------------------------ */
+	/* Tokonoma — the alcove that displays a single thing                  */
+	/* ------------------------------------------------------------------ */
+	.jp-tokonoma {
+		position: relative;
+		display: grid;
+		grid-template-columns: 0.875rem minmax(0, 1fr);
+		grid-template-rows: 1fr auto;
+		background: var(--jp-frame);
+		border-radius: var(--jp-radius);
+	}
+	.jp-tokonoma[data-pillar="right"] {
+		grid-template-columns: minmax(0, 1fr) 0.875rem;
+	}
+	.jp-tokonoma-pillar {
+		grid-row: 1 / span 2;
+		/* tokobashira — a natural, un-squared post */
+		background:
+			linear-gradient(
+				to right,
+				rgb(0 0 0 / 0.18),
+				transparent 30%,
+				rgb(255 255 255 / 0.12) 55%,
+				rgb(0 0 0 / 0.2)
+			), var(--jp-frame);
+	}
+	.jp-tokonoma[data-pillar="right"] .jp-tokonoma-pillar {
+		grid-column: 2;
+		grid-row: 1 / span 2;
+	}
+	.jp-tokonoma-alcove {
+		position: relative;
+		background: var(--jp-wall);
+		box-shadow:
+			inset 0 1.25rem 1.5rem -1rem rgb(0 0 0 / 0.25),
+			inset 0.75rem 0 1rem -0.75rem rgb(0 0 0 / 0.15);
+		padding: clamp(2rem, 6vw, 4.5rem) clamp(1.5rem, 5vw, 4rem);
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		text-align: center;
+		min-height: 14rem;
+	}
+	.jp-tokonoma[data-pillar="right"] .jp-tokonoma-alcove {
+		grid-column: 1;
+		grid-row: 1;
+	}
+	.jp-tokonoma-floor {
+		/* toko-ita board with a lacquered front edge (tokogamachi) */
+		height: 0.875rem;
+		background: linear-gradient(
+			to bottom,
+			var(--jp-kumiko) 0 60%,
+			var(--jp-lacquer) 60%
+		);
+	}
+	.jp-tokonoma[data-pillar="right"] .jp-tokonoma-floor {
+		grid-column: 1;
+		grid-row: 2;
+	}
+
+	/* ------------------------------------------------------------------ */
+	/* Hanko — a seal pressed in vermilion                                 */
+	/* ------------------------------------------------------------------ */
+	.jp-hanko {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.25rem;
+		padding: 0.1875rem 0.5rem;
+		--jp-hanko-ink: var(--jp-seal);
+		border: 2px solid var(--jp-hanko-ink);
+		border-radius: 3px;
+		color: var(--jp-hanko-ink);
+		font-family: var(--font-serif);
+		font-weight: 700;
+		font-size: 0.75rem;
+		line-height: 1.2;
+		letter-spacing: 0.06em;
+		white-space: nowrap;
+		/* Ink never lands perfectly evenly. */
+		-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='3'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1 1 1 1 1 .55 1'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+		mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='3'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='1 1 1 1 1 1 .55 1'/%3E%3C/feComponentTransfer%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+	}
+	.jp-hanko[data-tone="ink"] {
+		--jp-hanko-ink: var(--jp-foreground);
+	}
+	.jp-hanko[data-tone="ai"] {
+		--jp-hanko-ink: var(--jp-accent);
+	}
+	.jp-hanko[data-variant="solid"] {
+		background: var(--jp-hanko-ink);
+		color: var(--jp-paper);
+	}
+	.jp-hanko[data-shape="round"] {
+		border-radius: 9999px;
+		aspect-ratio: 1;
+		padding: 0.375rem;
+	}
+	.jp-hanko[data-tilt="true"] {
+		transform: rotate(-4deg);
+	}
+
+	/* ------------------------------------------------------------------ */
+	/* Ink separator — a single tapered brush stroke                       */
+	/* ------------------------------------------------------------------ */
+	.jp-ink-stroke {
+		height: 6px;
+		background: var(--jp-foreground);
+		-webkit-mask:
+			url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 12' preserveAspectRatio='none'%3E%3Cpath d='M0 7 C40 3 90 2 160 3 S320 5 400 8 L400 9 C320 7 240 9 160 9 S40 10 0 7Z'/%3E%3C/svg%3E")
+			center / 100% 100% no-repeat;
+		mask:
+			url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 12' preserveAspectRatio='none'%3E%3Cpath d='M0 7 C40 3 90 2 160 3 S320 5 400 8 L400 9 C320 7 240 9 160 9 S40 10 0 7Z'/%3E%3C/svg%3E")
+			center / 100% 100% no-repeat;
+	}
+}
